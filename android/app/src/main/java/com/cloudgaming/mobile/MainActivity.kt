@@ -1,4 +1,4 @@
-package com.mobile
+package com.cloudgaming.mobile
 
 import android.os.Build
 import android.os.Bundle

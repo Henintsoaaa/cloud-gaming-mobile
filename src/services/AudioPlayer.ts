@@ -1,10 +1,10 @@
 /**
  * Audio Player Service
  * Handles audio decoding and playback with minimal buffering
- * Uses Expo AV for audio playback
+ * Uses Expo Audio for audio playback
  */
 
-import { Audio } from "expo-av";
+import { setAudioModeAsync } from "expo-audio";
 import { AudioPacket } from "../types/streaming.types";
 
 export class AudioPlayer {
@@ -21,12 +21,13 @@ export class AudioPlayer {
   async initialize(): Promise<void> {
     try {
       // Set audio mode for low-latency playback
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: false,
-        playsInSilentModeIOS: true,
-        staysActiveInBackground: true,
-        shouldDuckAndroid: false,
-        playThroughEarpieceAndroid: false,
+      await setAudioModeAsync({
+        allowsRecording: false,
+        playsInSilentMode: true,
+        shouldPlayInBackground: true,
+        interruptionModeAndroid: "doNotMix",
+        interruptionMode: "doNotMix",
+        shouldRouteThroughEarpiece: false,
       });
 
       this.isInitialized = true;
@@ -118,8 +119,8 @@ export class AudioPlayer {
   private async playAudioPacket(packet: AudioPacket): Promise<void> {
     // PLACEHOLDER: In production, you need to:
     // 1. Decode Opus data to PCM using a native decoder
-    // 2. Convert PCM to a format Expo AV can play
-    // 3. Use Audio.Sound or AudioContext for playback
+    // 2. Convert PCM to a format that can be played
+    // 3. Use expo-audio's AudioPlayer or native AudioContext for playback
 
     console.log(
       `[AudioPlayer] Playing packet ${packet.sequenceNumber} ` +
