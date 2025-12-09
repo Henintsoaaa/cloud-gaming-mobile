@@ -16,7 +16,9 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.cloudgaming.mobile",
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "This app requires local network access to connect to the game streaming server via UDP sockets.",
+        "NSCameraUsageDescription": "This app uses WebRTC for game streaming (camera not actually used)",
+        "NSMicrophoneUsageDescription": "This app uses WebRTC for game streaming (microphone not actually used)",
+        "NSLocalNetworkUsageDescription": "This app requires local network access to connect to the game streaming server via WebRTC.",
         "NSBonjourServices": ["_http._tcp"],
         "UIBackgroundModes": ["audio"]
       }
@@ -31,7 +33,9 @@
         "INTERNET",
         "ACCESS_NETWORK_STATE",
         "ACCESS_WIFI_STATE",
-        "CHANGE_WIFI_MULTICAST_STATE"
+        "CAMERA",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS"
       ]
     },
     "web": {

@@ -1,4 +1,4 @@
-package com.mobile
+package com.cloudgaming.mobile
 
 import android.app.Application
 import android.content.res.Configuration
